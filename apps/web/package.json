@@ -11,14 +11,20 @@
   },
   "dependencies": {
     "@cronkit/db": "workspace:*",
+    "bcrypt": "^5.1.1",
+    "bullmq": "^5.7.8",
+    "cron-parser": "^4.9.0",
     "next": "14.2.3",
     "next-auth": "^4.24.7",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "resend": "^3.2.0",
+    "stripe": "^15.8.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
     "@cronkit/config": "workspace:*",
+    "@types/bcrypt": "^5.0.2",
     "@types/node": "^20.12.12",
     "@types/react": "^18.3.2",
     "@types/react-dom": "^18.3.0",

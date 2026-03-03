@@ -1,4 +1,5 @@
 import {
+  boolean,
   integer,
   pgEnum,
   pgTable,
@@ -12,8 +13,7 @@ export const executionStatusEnum = pgEnum("execution_status", [
   "pending",
   "running",
   "success",
-  "failed",
-  "timeout",
+  "failure",
 ]);
 
 export const executions = pgTable("executions", {
@@ -21,14 +21,14 @@ export const executions = pgTable("executions", {
   cronJobId: uuid("cron_job_id")
     .notNull()
     .references(() => cronJobs.id, { onDelete: "cascade" }),
+  triggeredAt: timestamp("triggered_at").defaultNow().notNull(),
   status: executionStatusEnum("status").notNull().default("pending"),
-  statusCode: integer("status_code"),
-  responseBody: text("response_body"),
-  errorMessage: text("error_message"),
+  httpStatus: integer("http_status"),
+  responseBodyTruncated: text("response_body_truncated"),
+  attemptNumber: integer("attempt_number").notNull().default(1),
+  isManual: boolean("is_manual").notNull().default(false),
   durationMs: integer("duration_ms"),
-  scheduledAt: timestamp("scheduled_at").notNull(),
-  startedAt: timestamp("started_at"),
-  completedAt: timestamp("completed_at"),
+  error: text("error"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
