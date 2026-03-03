@@ -30,6 +30,7 @@ export const cronJobs = pgTable("cron_jobs", {
   timeoutSeconds: integer("timeout_seconds").notNull().default(30),
   status: cronJobStatusEnum("status").notNull().default("active"),
   enabled: boolean("enabled").notNull().default(true),
+  consecutiveFailures: integer("consecutive_failures").notNull().default(0),
   lastRunAt: timestamp("last_run_at"),
   nextRunAt: timestamp("next_run_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),

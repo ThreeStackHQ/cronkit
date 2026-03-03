@@ -1,4 +1,5 @@
 import {
+  boolean,
   integer,
   pgEnum,
   pgTable,
@@ -26,6 +27,7 @@ export const executions = pgTable("executions", {
   responseBody: text("response_body"),
   errorMessage: text("error_message"),
   durationMs: integer("duration_ms"),
+  manual: boolean("manual").notNull().default(false),
   scheduledAt: timestamp("scheduled_at").notNull(),
   startedAt: timestamp("started_at"),
   completedAt: timestamp("completed_at"),
